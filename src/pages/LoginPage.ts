@@ -1,0 +1,61 @@
+import { Locator, Page } from '@playwright/test';
+import { BasePage } from './BasePage';
+
+/**
+ * TTACart login screen.
+ *
+ *   const login = new LoginPage(page);
+ *   await login.open();
+ *   await login.loginAs('standard_user', 'tta_secret');
+ */
+
+
+
+export class LoginPage extends BasePage {
+
+    static readonly PATH = '/playwright/ttacart/index.html';
+
+    private readonly usernameInput: Locator;
+    private readonly passwordInput: Locator;
+    private readonly loginButton: Locator;
+    private readonly errorBox: Locator;
+    private readonly loginCredentialsHint: Locator;
+
+    constructor(page: Page) {
+        super(page, 'LoginPage');
+        this.usernameInput = page.locator('[data-test="username"]');
+        this.passwordInput = page.locator('[data-test="password"]');
+        this.loginButton = page.locator('[data-test="login-button"]');
+        this.errorBox = page.locator('[data-test="error"]');
+        this.loginCredentialsHint = page.locator('[data-test="login-credentials"]');
+    }
+
+    async open(): Promise<void> {
+        this.log.info("Open login pgae");
+        await this.goto(LoginPage.PATH);
+    }
+
+    async loginAs(username: string, password: string): Promise<void> {
+        this.log.info(`loginAs ${username}`);
+        await this.el.fill(this.usernameInput, username);
+        await this.el.fill(this.passwordInput, password);
+        await this.el.click(this.loginButton);
+    }
+
+    /** Text of the red error banner, e.g. "Epic sadface: ...". */
+    async errorText(): Promise<string> {
+        return this.el.getText(this.errorBox);
+    }
+
+    async isErrorVisible(): Promise<boolean> {
+        return this.el.isVisible(this.errorBox);
+    }
+
+    /** The demo site prints its own credentials on the page. */
+    async credentialsHint(): Promise<string> {
+        return this.el.getText(this.loginCredentialsHint);
+    }
+
+
+
+}

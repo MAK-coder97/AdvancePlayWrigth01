@@ -10,3 +10,9 @@ node_modules/
 # Env
 .env
 
+
+# Generated test output
+/logs/
+/reports/
+/tta-report/
+/.playwright-mcp/

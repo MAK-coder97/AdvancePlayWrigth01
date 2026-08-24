@@ -48,7 +48,7 @@ export default defineConfig({
 
   use: {
     baseURL: resolveBaseURL(),
-    screenshot: 'only-on-failure',
+    screenshot: 'on',
     video: 'on',
     trace: 'on'
   },
